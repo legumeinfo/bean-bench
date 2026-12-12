@@ -1,0 +1,38 @@
+# DeepSeek V4.1 Flash 1017 through OpenRouter at fp8, the model's released precision
+# (its config.json: fp8 weights, block-scaled, with fp4 experts). The dated id is a
+# fixed snapshot; "deepseek/deepseek-v4.1-flash" may move. Needs OPENROUTER_API_KEY in
+# the environment of the shell that runs bench.py (never in this file).
+#
+# About $0.098 per million input tokens and $0.294 per million output tokens at
+# DeepInfra (OpenRouter's endpoint list, 2026-12-08T18:38Z); results.csv records the
+# actual cost in cost_usd.
+
+label = "DeepSeek-V4.1-Flash-1017-fp8-DeepInfra"
+backend = "openrouter"
+model_id = "deepseek/deepseek-v4.1-flash-1017"
+api_key_env = "OPENROUTER_API_KEY"
+# The model's reasoning effort is a budget from 1 to 100, with the aliases low (50),
+# high (75) and max (100); its default is high. It has no "medium", so "high" follows
+# the developer's default rather than leaving the provider to guess what "medium"
+# means (as for Qwen4). Source: the model's encoding/README.md, checked 2026-12-08.
+thinking = "high"
+context_window = 1048576
+max_tokens = 32000
+reasoning = true
+
+# The developer's recommended settings, from the deepseek-ai/DeepSeek-V4.1-Flash-1017
+# model card (revision 08c8657), checked 2026-12-08. (The card also recommends
+# max_tokens >= 256K; this benchmark keeps one output limit for every model.)
+[sampling]
+temperature = 1.0
+top_p = 1.0
+
+# DeepInfra's standard fp8 endpoint (not its lower-priced "flex" tier), chosen by the
+# author on 2026-12-08: every parameter above plus tools and reasoning, 100% uptime
+# over the previous day, and a 393,216-token output limit. bench.py adds
+# data_collection = "deny" and require_parameters = true; with fallbacks off, a
+# request the endpoint cannot meet fails rather than going elsewhere.
+[routing]
+order = ["deepinfra"]
+quantizations = ["fp8"]
+allow_fallbacks = false

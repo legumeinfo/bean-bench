@@ -1,0 +1,40 @@
+# Claude Fable 5.2 through OpenRouter, served by Anthropic itself on the standard tier.
+# Needs OPENROUTER_API_KEY in the environment of the shell that runs bench.py (never in
+# this file).
+#
+# OpenRouter's id is an alias; its endpoint listing names the snapshot
+# anthropic/claude-fable-5.2-20261109 (checked 2026-12-11). Four endpoints serve it:
+# Anthropic (tag anthropic), Anthropic priority tier (anthropic/fast, at twice the
+# price), Google Vertex and Azure. About $8 per million input tokens and $40 per million
+# output tokens at Anthropic; results.csv records the actual cost in cost_usd.
+# https://openrouter.ai/api/v1/models/anthropic/claude-fable-5.2/endpoints
+
+label = "Claude-Fable-5.2-Anthropic"
+backend = "openrouter"
+model_id = "anthropic/claude-fable-5.2"
+api_key_env = "OPENROUTER_API_KEY"
+# Fable 5.2 always thinks (adaptive thinking); effort sets how much, from low to max.
+# Anthropic's guidance for Fable 5.2 is to start at "high" (also its default), using
+# xhigh only where a gain is measured; "high" is also the level DeepSeek and Qwen4 ran
+# at. pi sends it to OpenRouter as reasoning.effort. Source: Anthropic's Claude API
+# guidance for Claude Fable 5.2 (model migration guide, "Choosing an effort level"),
+# checked 2026-12-11.
+thinking = "high"
+reasoning = true
+context_window = 1000000   # every endpoint above, 2026-12-11
+max_tokens = 32000         # one output limit for every model in this benchmark (the model allows 128,000)
+
+# Fable 5.2 rejects temperature, top_p and top_k (HTTP 400), so nothing is sent, and
+# OpenRouter lists none of them for any endpoint.
+sampling = {}
+
+[compat]
+maxTokensField = "max_tokens"  # the field Anthropic's endpoint lists
+
+# Anthropic's own standard endpoint. A plain provider slug does not opt into a priority
+# tier such as anthropic/fast (OpenRouter's provider-selection guide, 2026-12-11), and
+# with fallbacks off nothing goes to Google or Azure. bench.py adds
+# data_collection = "deny" and require_parameters = true.
+[routing]
+order = ["anthropic"]
+allow_fallbacks = false

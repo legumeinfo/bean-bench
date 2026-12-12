@@ -1,0 +1,51 @@
+# Qwen4-35B-A3B, unsloth's Q8_0 GGUF (unsloth/Qwen4-35B-A3B-GGUF), on our own
+# llama-server. The address comes from BENCH_SERVER_URL (or --server), so it never
+# lands in a published config.
+#
+# llama-server needs:
+#   --jinja                tool calling through the GGUF's chat template
+#   --slot-save-path DIR   lets bench.py erase every KV slot before each replicate
+#   --cache-ram 0          no RAM prompt cache: it survives an erase and would hand
+#                          an earlier replicate's prompt to the next one
+#   -c 262144 or more      per slot; context_window below assumes 262,144
+# `bench.py check` tests the reset (an erase must leave nothing to reuse) and the run
+# stops if a replicate's first request reports any cached prompt tokens.
+
+label = "Qwen4-35B-A3B-Q8_0"
+backend = "llama.cpp"
+server = "http://localhost:8080"
+model_id = "default"            # llama.cpp serves one model and ignores the name
+# Qwen4's reasoning levels are xhigh, high (its default), low and off; it has no
+# "medium", and the GGUF's chat template raises an error for any other value. "high"
+# follows the developer's default. pi passes the level to
+# the template as reasoning_effort (below). preserve_thinking is left at the
+# template's default (on); pi sends earlier turns' reasoning back as reasoning_content.
+thinking = "high"
+context_window = 262144
+max_tokens = 32000
+reasoning = true
+
+# How pi talks to llama-server. Without these pi would send the system prompt as role
+# "developer", "store", max_completion_tokens and a top-level reasoning_effort, which
+# llama-server does not pass to the template.
+[compat]
+supportsDeveloperRole = false
+supportsStore = false
+supportsReasoningEffort = false
+maxTokensField = "max_tokens"
+thinkingFormat = "chat-template"
+chatTemplateKwargs = { reasoning_effort = { "$var" = "thinking.effort" } }
+
+# The developer's recommended settings for thinking mode, checked 2026-12-08 against
+# the Qwen/Qwen4-35B-A3B model card (revision c93e56b, "Thinking Mode") and its
+# generation_config.json (temperature 1.0, top_p 0.95, top_k 20), and unsloth's GGUF
+# card (revision 252c8a4) and its Qwen4 guide, which give the same values. Unsloth's
+# min_p 0.01 and presence_penalty 1.5 are for its 1- and 2-bit quants only.
+# llama-server would otherwise add its own min_p 0.05, so it is switched off here.
+[sampling]
+temperature = 1.0
+top_p = 0.95
+top_k = 20
+min_p = 0.0
+presence_penalty = 0.0
+repeat_penalty = 1.0

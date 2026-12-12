@@ -1,0 +1,28 @@
+# GPT-6.2 Sol through OpenRouter, served by OpenAI on the standard tier.
+# OpenRouter exposes this model as an alias. The endpoint listing identifies
+# the upstream snapshot as gpt-6.2-sol-20261117 as of 2026-12-10.
+# https://openrouter.ai/api/v1/models/openai/gpt-6.2-sol/endpoints
+
+label = "GPT-6.2-Sol-OpenAI"
+backend = "openrouter"
+model_id = "openai/gpt-6.2-sol"
+api_key_env = "OPENROUTER_API_KEY"
+thinking = "medium"  # OpenAI's recommended starting effort for GPT-6.2 Sol
+reasoning = true
+context_window = 1050000
+max_tokens = 32000  # one output limit for every model in this benchmark
+# https://developers.openai.com/api/docs/models/gpt-6.2-sol
+
+# The general Chat Completions reference lists temperature = 1 and top_p = 1.
+# GPT-6.2 Sol's API guidance calls for omitting both fields, along with logprobs
+# and top_logprobs. OpenAI gives no model-specific sampling values to pin here.
+# https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create
+# https://developers.openai.com/api/docs/guides/deployment-checklist
+sampling = {}
+
+[compat]
+maxTokensField = "max_tokens"  # parameter listed by the OpenRouter endpoint
+
+[routing]
+order = ["openai"]
+allow_fallbacks = false

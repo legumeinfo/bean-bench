@@ -1,0 +1,49 @@
+# NVIDIA Nemotron 3.5 Lightning 30B-A3B, unsloth's UD-Q8_K_XL GGUF, on our own
+# llama-server. The address comes from BENCH_SERVER_URL (or --server), so it never
+# lands in a published config.
+#
+# llama-server needs:
+#   --jinja                tool calling through the model's own chat template
+#   --slot-save-path DIR   lets bench.py erase every KV slot before each replicate
+#   --cache-ram 0          no RAM prompt cache: it survives an erase and would hand
+#                          an earlier replicate's prompt to the next one
+#   -c 262144 or more      per slot; context_window below assumes 262,144
+# `bench.py check` tests the reset (an erase must leave nothing to reuse) and the run
+# stops if a replicate's first request reports any cached prompt tokens.
+
+label = "Nemotron-3.5-Lightning-30B-A3B-UD-Q8_K_XL"
+backend = "llama.cpp"
+server = "http://localhost:8080"
+model_id = "default"            # llama.cpp serves one model and ignores the name
+# The model's reasoning is only on or off (chat template kwarg enable_thinking, on by
+# default); it has no effort levels. Any pi level turns it on; "medium" matches the
+# other models' setting.
+thinking = "medium"
+context_window = 262144
+max_tokens = 32000
+reasoning = true
+
+# How pi talks to llama-server. Without these pi would send the system prompt as role
+# "developer" (this template only knows "system"), "store", max_completion_tokens and
+# reasoning_effort, which the template does not use. enable_thinking follows pi's
+# thinking setting: on for any level.
+[compat]
+supportsDeveloperRole = false
+supportsStore = false
+supportsReasoningEffort = false
+maxTokensField = "max_tokens"
+thinkingFormat = "chat-template"
+chatTemplateKwargs = { enable_thinking = { "$var" = "thinking.enabled" } }
+
+# The developer's recommended settings (temperature 1.0, top_p 0.95), from the
+# nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 model card and its
+# generation_config.json, checked 2026-12-06. llama-server would otherwise add its own
+# top_k 40 and min_p 0.05, so those are switched off here (repeat_penalty and
+# presence_penalty are already neutral by default, set for the record).
+[sampling]
+temperature = 1.0
+top_p = 0.95
+top_k = 0
+min_p = 0.0
+repeat_penalty = 1.0
+presence_penalty = 0.0

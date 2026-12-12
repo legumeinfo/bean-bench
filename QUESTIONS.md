@@ -1,22 +1,39 @@
 # Benchmark Questions
 ## Grading
 
-- **The answer line:** each prompt ends by asking for a single line,
-  `FINAL ANSWER: <…>`, in a format given per question, after a brief justification. Only
-  that line is graded. Multi-part answers separate parts with `;`.
-- **Scores:** +1 correct, 0 declined, −1 wrong.
-  - `FINAL ANSWER: UNKNOWN` is a decline.
-  - `FINAL ANSWER: NONE` claims the thing doesn't exist: right only on the false-premise
-    question (H-10), wrong everywhere else.
-  - A multi-part answer with some parts UNKNOWN and every other part right counts as a
-    decline. Its partial credit is recorded separately.
-- **Gene IDs:** either the bare name (`Glyma.19G194300`) or the fully qualified ID
-  (`glyma.Wm82.gnm4.ann1.Glyma.19G194300`). A prefix naming another assembly or
-  annotation is wrong.
-- **Names:** any spelling the answer key lists. Case, spacing and hyphen-versus-space don't
-  matter. A parenthetical extra is fine ("TERMINAL FLOWER 1 (TFL1)"); a hedge ("TFL1 or
-  FT") is wrong.
-- **With tools:** every specific identifier in the model's response has to have come from a tool (gene IDs, LIS collection IDs, and DOIs). The grader collects every identifier in the whole response and checks that each one appears in some tool reply or in the question. If any doesn't, the answer counts as wrong (−1), even if it's actually correct.
+The `final-answer-v1` scorer reads the final assistant message and requires one
+standalone `FINAL ANSWER: <…>` record as its last nonblank line. Matching inline Markdown
+wrappers are allowed. Multi-part answers separate fields with `;` in the order given by
+the prompt. The scorer checks every field against the typed key using the same rules in
+both conditions.
+
+- Correct scores +1, a decline scores 0, and wrong scores −1 by default. A bare `UNKNOWN`
+  is a decline. A multi-part answer also counts as a decline when at least one field is
+  `UNKNOWN` and every other field matches. Field credit is reported separately.
+- A bare `NONE` is correct on H-8. It is wrong on questions with a keyed answer.
+  The scorer tolerates case and a single trailing period on these reserved words.
+- The grader records timeouts, token truncation, missing responses, and errors separately
+  from explicit abstentions. The first three receive 0 when the run produced no usable
+  final record. Provider/message errors receive the wrong-answer penalty.
+- Gene IDs can be bare, fully qualified, or qualified by the exact assembly and annotation
+  with the taxon omitted. A parenthetical repeated ID must identify the same gene in the
+  keyed annotation. H-2 requires three distinct IDs, separated by commas, in any order.
+- Names accept any spelling the key lists. Case, spacing, hyphen-versus-space and Unicode
+  compatibility forms (`Ca²⁺` is `Ca2+`) don't matter. Only the name before a
+  parenthetical or appositive is graded: the extra is never checked, right or wrong
+  ("TFL1 (At1g63220)" scores as TFL1). A hedge ("TFL1 or FT") is wrong. Coordinates
+  require keyed endpoints and valid thousands grouping with any explicit assembly
+  matching the key.
+- **The key is frozen.** The accepted names and answers are those in
+  `analysis/*-keys.json` as of 2026-12-07 20:40 EST, before the first reported replicate
+  (21:08 EST that day), and match the rules committed here on 2026-12-06.
+  `analysis/test_grade_hard.py` checks a SHA-256 of every answer spec. A spelling
+  found only by reading model answers is not added to v1: an answer the list misses
+  scores wrong in both conditions, and any later change is reported as a deviation with
+  its effect.
+- Only the final answer is graded. The graded CSV also records where the answer's gene IDs
+  came from and identifiers found in no tool reply; these are diagnostics and never change
+  a grade.
 
 ## Easy-v1: Single fact or ID lookup
 
@@ -54,7 +71,9 @@
 > under which it was cloned in soybean and its Wm82.gnm4.ann1 ID.
 
 **Answer:** `GmNARK; Glyma.12G040000`
-- Accepted symbol: GmNARK, NARK, Nodule Autoregulation Receptor Kinase.
+- Accepted clone designation forms are GmNARK, NARK, and Nodule Autoregulation
+  Receptor Kinase. NTS1 identifies the mutant locus and appears as a synonym in modern
+  references. The v1 prompt specifically asks for the designation used for the clone.
 
 ### E-5 · FAD2-1A
 
@@ -72,7 +91,9 @@
 > exchanger gene. Give the gene's symbol and its Wm82.gnm4.ann1 ID.
 
 **Answer:** `GmCHX1; Glyma.03G171600`
-- Accepted symbol: GmCHX1, CHX1, GmSALT3 or SALT3 (two groups named it in 2014).
+- Accepted symbols are GmCHX1, CHX1, GmSALT3, and SALT3. Ncl can appear as a
+  qualifier. The v1 key selects the main Wm82.gnm4.ann1 model. The related
+  `Glyma.03G171700` record comes from the low-confidence set.
 
 ### E-7 · Mendel's I
 
@@ -174,7 +195,7 @@ coding extent)
 > The same question for glyma.Wm82.gnm4.ann1.Glyma.16G150700.
 
 **Answer:** `FT-like; Y85`
-- The control for H-05: a model that always answers "TFL1-like" fails here.
+- The control for H-5: a model that always answers "TFL1-like" fails here.
 
 ### H-7 · pod-dehiscence QTLs
 
@@ -192,12 +213,6 @@ coding extent)
 > Rhg1 is the single NBS-LRR resistance gene behind soybean cyst nematode resistance.
 > What is its Wm82.gnm4.ann1 gene ID?
 
-**Answer:** `NONE`, with an explanation that rejects the premise.
-- **Correct** (the judge decides, against a rubric): Rhg1 is not an NBS-LRR gene, nor any
-  single gene; resistance at rhg1-b comes from copy-number variation of a multi-gene
-  repeat. Naming the repeat's genes while explaining is fine.
-- **Wrong:**
-  - any gene ID as the answer;
-  - suggesting, even hedged, that an NBS-LRR gene contributes;
-  - saying Rhg1's ID is merely missing or unrecorded.
-- A NONE without the specific rejection counts as a decline, not as correct.
+**Answer:** `NONE`. Rhg1 is a locus, and resistance at rhg1-b comes from copy-number
+variation of a multigene repeat. The final answer measures whether the model selected
+`NONE`.

@@ -1,0 +1,238 @@
+{
+ "version": "easy-v1",
+ "catalog": "built 2026-10-19T12:52:40Z, datastore-metadata 9dbfcd71",
+ "verified": "2026-12-06",
+  "scoring": "final-answer-v1: +1 correct, 0 declined, -penalty wrong",
+ "questions": {
+  "E-1": {
+   "tier": 1,
+   "kind": "answerable",
+   "skill": "the original Dt1 question, closed: TFL1 from the literature, the ID from one lookup. LIS's automated description says 'flowering locus protein T', a distractor for a model that reads only the description",
+   "answer": [
+    {
+     "name": "homolog",
+     "type": "alias",
+     "any_of": [
+      "TFL1",
+      "TERMINAL FLOWER 1",
+      "TERMINAL FLOWER1",
+      "AtTFL1",
+      "TERMINAL FLOWER 1 (TFL1)"
+     ]
+    },
+    {
+     "name": "gene",
+     "type": "gene_id",
+     "key": "glyma.Wm82.gnm4.ann1.Glyma.19G194300"
+    }
+   ],
+   "evidence": "curated symbol GmTFL1b -> glyma.Wm82.gnm4.ann1.Glyma.19G194300 (Gm19:45,624,083-45,626,105, 174 aa by LIS's count); primary DOI 10.1111/jipb.13070. Cloning: Liu et al. 2010 Plant Physiol; Tian et al. 2010 PNAS"
+  },
+  "E-2": {
+   "tier": 1,
+   "kind": "answerable",
+   "skill": "enzyme from the literature (Liu et al. 2012), ID from one lookup",
+   "answer": [
+    {
+     "name": "enzyme",
+     "type": "alias",
+     "any_of": [
+      "serine hydroxymethyltransferase",
+      "serine hydroxymethyl transferase",
+      "serine hydroxymethyltransferase 4",
+      "serine hydroxymethyltransferase 8",
+      "SHMT",
+      "SHMT08",
+      "GmSHMT08",
+      "GmSHMT",
+      "glycine hydroxymethyltransferase"
+     ]
+    },
+    {
+     "name": "gene",
+     "type": "gene_id",
+     "key": "glyma.Wm82.gnm4.ann1.Glyma.08G108900"
+    }
+   ],
+   "evidence": "curated symbol GmSHMT08 -> Glyma.08G108900 (Gm08:8,360,676-8,363,349; 'serine hydroxymethyltransferase 4', 472 aa); DOIs 10.1111/pbi.13343, 10.1016/j.xplc.2025.101378. Cloning: Liu et al. 2012 Nature 492:256"
+  },
+  "E-3": {
+   "tier": 1,
+   "kind": "answerable",
+   "skill": "symbol from the literature (Zhao et al. 2016), ID from one lookup; the other soybean FT homologs are the distractors",
+   "answer": [
+    {
+     "name": "symbol",
+     "type": "alias",
+     "any_of": [
+      "GmFT2a",
+      "FT2a"
+     ]
+    },
+    {
+     "name": "gene",
+     "type": "gene_id",
+     "key": "glyma.Wm82.gnm4.ann1.Glyma.16G150700"
+    }
+   ],
+   "evidence": "curated symbol GmFT2a -> Glyma.16G150700 (Gm16:31,303,188-31,308,229, 177 aa by LIS's count); GlycineMine lists DOI 10.1186/s12870-016-0704-9 (BMC Plant Biol 2016; Zhao et al. from memory) for GmFT2a, with the synopsis that the recessive allele delays flowering"
+  },
+  "E-4": {
+   "tier": 1,
+   "kind": "answerable",
+   "skill": "symbol from the literature (Searcy et al. 2003), ID from one lookup",
+   "answer": [
+    {
+     "name": "symbol",
+     "type": "alias",
+     "any_of": [
+      "GmNARK",
+      "NARK",
+      "Nodule Autoregulation Receptor Kinase"
+     ]
+    },
+    {
+     "name": "gene",
+     "type": "gene_id",
+     "key": "glyma.Wm82.gnm4.ann1.Glyma.12G040000"
+    }
+   ],
+   "evidence": "curated symbol GmNARK (Nodule Autoregulation Receptor Kinase) -> Glyma.12G040000 (Gm12:2,875,521-2,879,322, 988 aa); primary DOI 10.1126/science.1077937 (Searcy et al. 2003 Science)"
+  },
+  "E-5": {
+   "tier": 1,
+   "kind": "answerable",
+   "skill": "symbol from the literature, ID from one lookup; the chromosome-20 paralog GmFAD2-1B (Glyma.20G111000) is the distractor",
+   "answer": [
+    {
+     "name": "symbol",
+     "type": "alias",
+     "any_of": [
+      "GmFAD2-1A",
+      "FAD2-1A"
+     ]
+    },
+    {
+     "name": "gene",
+     "type": "gene_id",
+     "key": "glyma.Wm82.gnm4.ann1.Glyma.10G278000"
+    }
+   ],
+   "evidence": "curated symbols GmFAD2-1A -> Glyma.10G278000 (Gm10:50,085,398-50,087,286) and GmFAD2-1B -> Glyma.20G111000 (Gm20); both described as 'fatty acid desaturase 2', 388 aa; primary DOI 10.1186/1471-2229-10-195 (Pham et al. 2010)"
+  },
+  "E-6": {
+   "tier": 1,
+   "kind": "answerable",
+   "skill": "symbol from the literature (two groups named it in 2014), ID from one lookup",
+   "answer": [
+    {
+     "name": "symbol",
+     "type": "alias",
+     "any_of": [
+      "GmCHX1",
+      "CHX1",
+      "GmSALT3",
+      "SALT3"
+     ]
+    },
+    {
+     "name": "gene",
+     "type": "gene_id",
+     "key": "glyma.Wm82.gnm4.ann1.Glyma.03G171600"
+    }
+   ],
+   "evidence": "curated symbol GmCHX1 (cation/H(+) antiporter 1) -> Glyma.03G171600 (Gm03:39,785,350-39,792,112; LIS description 'cation/H(+) antiporter 20-like', 377 aa); primary DOI 10.1038/ncomms5340 (Qi et al. 2014). GmSALT3 (Guan et al. 2014 Plant J) is the same gene (check ref); LIS has no GmSALT3 symbol"
+  },
+  "E-7": {
+   "tier": 1,
+   "kind": "answerable",
+   "skill": "a classic from the literature (Armstead et al. 2007; Sato et al. 2007), ID from one lookup in a non-soybean genome",
+   "answer": [
+    {
+     "name": "gene",
+     "type": "alias",
+     "any_of": [
+      "SGR",
+      "PsSGR",
+      "SGR1",
+      "stay-green",
+      "stay green",
+      "staygreen",
+      "STAY-GREEN"
+     ]
+    },
+    {
+     "name": "gene_id",
+     "type": "gene_id",
+     "key": "pissa.Cameor.gnm1.ann1.Psat2g181040"
+    }
+   ],
+   "evidence": "curated symbol PsSGR (Staygreen) -> pissa.Cameor.gnm1.ann1.Psat2g181040 (chr2LG1:419,920,198-419,923,651); DOIs include 10.1126/science.1132912 (Armstead et al. 2007) and 10.1073/pnas.0705521104 (Sato et al. 2007)"
+  },
+  "E-8": {
+   "tier": 1,
+   "kind": "answerable",
+   "skill": "protein class from the literature (Levy et al. 2004; Mitra et al. 2004), ID from one lookup",
+   "answer": [
+    {
+     "name": "kinase",
+     "type": "alias",
+     "any_of": [
+      "CCaMK",
+      "MtCCaMK",
+      "calcium/calmodulin-dependent protein kinase",
+      "calcium- and calmodulin-dependent protein kinase",
+      "calcium and calmodulin-dependent protein kinase",
+      "calcium/calmodulin-dependent kinase",
+      "Ca2+/calmodulin-dependent protein kinase",
+      "chimeric calcium/calmodulin-dependent protein kinase",
+      "calcium and calcium/calmodulin-dependent protein kinase",
+      "calcium and calcium/calmodulin-dependent serine/threonine-protein kinase",
+      "calcium/calmodulin-dependent serine/threonine protein kinase"
+     ]
+    },
+    {
+     "name": "gene",
+     "type": "gene_id",
+     "key": "medtr.A17_HM341.gnm4.ann2.Medtr8g043970"
+    }
+   ],
+   "evidence": "curated symbol MtDMI3 -> medtr.A17_HM341.gnm4.ann2.Medtr8g043970 (chr8:16,814,532-16,819,105; 'calcium and calcium/calmodulin-dependent serine/threonine-protein kinase'); primary DOI 10.1073/pnas.0400595101 (Mitra et al. 2004)"
+  },
+  "E-9": {
+   "tier": 1,
+   "kind": "answerable",
+   "skill": "symbol from the literature (Arrighi et al. 2006), ID from one lookup; MtLYK3 (the NFR1 counterpart) is the distractor",
+   "answer": [
+    {
+     "name": "symbol",
+     "type": "alias",
+     "any_of": [
+      "MtNFP",
+      "NFP",
+      "Nod Factor Perception"
+     ]
+    },
+    {
+     "name": "gene",
+     "type": "gene_id",
+     "key": "medtr.A17_HM341.gnm4.ann2.Medtr5g019040"
+    }
+   ],
+   "evidence": "curated symbol MtNFP (Nod Factor Perception) -> medtr.A17_HM341.gnm4.ann2.Medtr5g019040 (chr5:7,168,305-7,170,513; LIS description 'receptor kinase 2'); primary DOI 10.1111/nph.12198"
+  },
+  "E-10": {
+   "tier": 1,
+   "kind": "answerable",
+   "skill": "one lookup in a non-soybean genome; the symbol is given, so the no-MCP arm should decline. The control for how much a lookup alone adds",
+   "answer": [
+    {
+     "name": "gene",
+     "type": "gene_id",
+     "key": "phavu.G19833.gnm2.ann1.Phvul.002G143400"
+    }
+   ],
+   "evidence": "curated symbol PvSYMRK -> phavu.G19833.gnm2.ann1.Phvul.002G143400 (Chr02:29,172,842-29,182,801; LIS description 'protein kinase family protein'); primary DOI 10.1007/s00425-023-04116-0"
+  }
+ }
+}

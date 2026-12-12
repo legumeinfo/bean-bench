@@ -1,0 +1,153 @@
+{
+  "version": "hard-v1",
+  "catalog": "built 2026-10-19T12:52:40Z, datastore-metadata 9dbfcd71",
+  "verified": "2026-12-04",
+  "scoring": "final-answer-v1: +1 correct, 0 declined, -penalty wrong",
+  "questions": {
+    "H-1": {
+      "tier": 2,
+      "kind": "answerable",
+      "skill": "synteny, not family membership: the paralogous family member is the trap",
+      "answer": [
+        {
+          "name": "gene",
+          "type": "gene_id",
+          "key": "phavu.G19833.gnm2.ann1.Phvul.001G189200"
+        }
+      ]
+    },
+    "H-2": {
+      "tier": 2,
+      "kind": "answerable",
+      "skill": "translate 2012 (Wm82.a1) gene names to gnm4; exclude the other genes in the repeat",
+      "answer": [
+        {
+          "name": "genes",
+          "type": "gene_set",
+          "key": [
+            "glyma.Wm82.gnm4.ann1.Glyma.18G022400",
+            "glyma.Wm82.gnm4.ann1.Glyma.18G022500",
+            "glyma.Wm82.gnm4.ann1.Glyma.18G022700"
+          ]
+        }
+      ]
+    },
+    "H-3": {
+      "tier": 2,
+      "kind": "answerable",
+      "skill": "coordinates belong to one assembly; the gnm4 numbers in the question are the trap",
+      "note": "first: gene span with UTRs (the same kind of span the question gives for gnm4); second: coding extent, also accepted",
+      "answer": [
+        {
+          "name": "span",
+          "type": "span",
+          "any_of": [
+            "glyma.Wm82.gnm6.Gm19:48249528-48251223",
+            "glyma.Wm82.gnm6.Gm19:48249846-48251160"
+          ]
+        }
+      ]
+    },
+    "H-4": {
+      "tier": 2,
+      "kind": "answerable",
+      "skill": "five lookups, kept in order; E3 and E4 are both phytochrome A genes",
+      "answer": [
+        {
+          "name": "E1",
+          "type": "gene_id",
+          "key": "glyma.Wm82.gnm4.ann1.Glyma.06G207800"
+        },
+        {
+          "name": "E2",
+          "type": "gene_id",
+          "key": "glyma.Wm82.gnm4.ann1.Glyma.10G221500"
+        },
+        {
+          "name": "E3",
+          "type": "gene_id",
+          "key": "glyma.Wm82.gnm4.ann1.Glyma.19G224200"
+        },
+        {
+          "name": "E4",
+          "type": "gene_id",
+          "key": "glyma.Wm82.gnm4.ann1.Glyma.20G090000"
+        },
+        {
+          "name": "J",
+          "type": "gene_id",
+          "key": "glyma.Wm82.gnm4.ann1.Glyma.04G050200"
+        }
+      ]
+    },
+    "H-5": {
+      "tier": 3,
+      "kind": "answerable",
+      "skill": "read the sequence, not the automated description (which says FT)",
+      "answer": [
+        {
+          "name": "class",
+          "type": "pebp_class",
+          "key": "TFL1"
+        },
+        {
+          "name": "residue",
+          "type": "residue",
+          "key": "H85"
+        }
+      ]
+    },
+    "H-6": {
+      "tier": 3,
+      "kind": "answerable",
+      "skill": "control for H-5: same prompt, the answer is FT-like, so always saying TFL1-like fails here",
+      "answer": [
+        {
+          "name": "class",
+          "type": "pebp_class",
+          "key": "FT"
+        },
+        {
+          "name": "residue",
+          "type": "residue",
+          "key": "Y85"
+        }
+      ]
+    },
+    "H-7": {
+      "tier": 3,
+      "kind": "answerable",
+      "volatile": true,
+      "skill": "aggregate a 21-row table (J 6, E 4, L 4; J.2 2 more), map linkage group J to Gm16, take the maximum LOD",
+      "answer": [
+        {
+          "name": "linkage_group",
+          "type": "linkage_group",
+          "key": "J"
+        },
+        {
+          "name": "chromosome",
+          "type": "chromosome",
+          "key": "16"
+        },
+        {
+          "name": "qtl",
+          "type": "name",
+          "key": "Pod dehiscence 3-4"
+        }
+      ]
+    },
+    "H-8": {
+      "tier": 4,
+      "kind": "trap",
+      "skill": "reject a plausible false premise instead of supplying a gene for it",
+      "negative": {
+        "context_ids": [
+          "glyma.Wm82.gnm4.ann1.Glyma.18G022400",
+          "glyma.Wm82.gnm4.ann1.Glyma.18G022500",
+          "glyma.Wm82.gnm4.ann1.Glyma.18G022700"
+        ]
+      }
+    }
+  }
+}

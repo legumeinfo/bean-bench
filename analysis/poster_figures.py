@@ -118,6 +118,11 @@ def save(fig, out, name):
 
 X0 = -0.2      # A's left edge in data units: room for a "0%" left of a dot at 0
 DOT = 440      # marker area (pt^2) of A's dots and of C's column-head dots
+ROW_STEP = 2.1   # A: data units from one model's row to the next
+NAME_RISE = 0.97 # A: how far a model's name sits above its row
+HEAD_STEP = 2.2  # A: from an experiment's heading to its first row
+A_MARGINS = dict(top=0.925, bottom=0.09)
+A_BOTTOM_PAD = 0.85 # A: data units between the last row and the x axis
 
 
 def dumbbell(S, out):
@@ -128,14 +133,14 @@ def dumbbell(S, out):
     layout, y = [], 0.0          # (y, kind, payload), top to bottom
     for e in exps:
         layout.append((y, "head", e))
-        y -= 1.75
+        y -= HEAD_STEP
         for m in ORDER:
             if (m, e, "no-mcp") in S:
                 layout.append((y, "row", (m, e)))
-                y -= 1.7
+                y -= ROW_STEP
         y -= 0.05
     fig, ax = plt.subplots(figsize=(A_WIDTH, pair_height(S)))
-    fig.subplots_adjust(left=0.02, right=0.88, top=0.915, bottom=0.095)
+    fig.subplots_adjust(left=0.02, right=0.88, **A_MARGINS)
     for yy, kind, what in layout:
         if kind == "head":
             ax.text(X0, yy, f"{what} questions", ha="left", va="center",
@@ -143,7 +148,7 @@ def dumbbell(S, out):
             continue
         m, e = what
         a, b = S[(m, e, "no-mcp")], S[(m, e, "with-mcp")]
-        ax.text(X0, yy + 0.74, MODELS[m][0], ha="left", va="center", fontsize=PT["tick"])
+        ax.text(X0, yy + NAME_RISE, MODELS[m][0], ha="left", va="center", fontsize=PT["small"])
         ax.add_patch(FancyArrowPatch((a["accuracy"], yy), (b["accuracy"], yy),
                                      arrowstyle="-|>,head_length=0.5,head_width=0.3",
                                      mutation_scale=28, color=GREEN, lw=4, shrinkA=15,
@@ -155,7 +160,7 @@ def dumbbell(S, out):
         ax.text(b["accuracy"] + 0.05, yy, pct(b["accuracy"]), ha="left", va="center",
                 fontsize=PT["label"], fontweight="bold", color=GREEN, clip_on=False)
     ax.set_xlim(X0, 1.02)
-    ax.set_ylim(y + 0.45, 0.55)
+    ax.set_ylim(y + 0.05 + ROW_STEP - A_BOTTOM_PAD, 0.55)   # last row, less the pad
     ax.set_yticks([])
     ax.spines["left"].set_visible(False)
     ax.spines["bottom"].set_bounds(0, 1)
@@ -235,17 +240,24 @@ def outcomes(S, out):
 
 # ------------------------------------------------------------------ C: per question
 
-TITLES = {"E-1": "Dt1", "E-2": "Rhg4", "E-3": "E9", "E-4": "NARK", "E-5": "FAD2-1A",
-          "E-6": "Ncl", "E-7": "Mendel's I", "E-8": "DMI3", "E-9": "NFP",
-          "E-10": "bean SYMRK", "H-1": "Dt1 in bean, by synteny", "H-2": "Rhg1 repeat genes",
-          "H-3": "Dt1 on another assembly", "H-4": "five maturity loci",
-          "H-5": "Dt1: FT- or TFL1-like?", "H-6": "GmFT2a: FT- or TFL1-like?",
-          "H-7": "pod-dehiscence QTLs", "H-8": "false premise (trap)"}
+TITLES = {"E-1": "Dt1's Arabidopsis homolog", "E-2": "Rhg4's enzyme",
+          "E-3": "FT gene at maturity locus E9", "E-4": "Supernodulation kinase (NARK)",
+          "E-5": "High-oleic FAD2 gene on Gm10", "E-6": "Salt-tolerance gene at Ncl",
+          "E-7": "Mendel's pea seed-colour gene", "E-8": "Kinase type of DMI3",
+          "E-9": "Nod factor receptor (NFP)", "E-10": "Common bean SYMRK ID",
+          "H-1": "Dt1's bean ortholog (synteny)", "H-2": "Three Rhg1 repeat genes",
+          "H-3": "Dt1's span on assembly gnm6", "H-4": "Genes of 5 maturity loci",
+          "H-5": "Dt1 protein: FT or TFL1 type?", "H-6": "FT2a protein: FT or TFL1 type?",
+          "H-7": "Pod-shattering QTL table", "H-8": "False premise about Rhg1"}
+
+
+MODEL_GAP = 0.3  # C: extra space between one model's pair of columns and the next
 
 
 def per_question(S, out):
     """Accuracy per question: a grid of questions by model and condition."""
     cols = [(m, c) for m in ORDER for c, _ in CONDS]
+    x = [j + MODEL_GAP * (j // 2) for j in range(len(cols))]   # left edge of each column
     qs = [q for e in ("Easy", "Hard") for q in sorted(
         {q for (m, ee, c), s in S.items() if ee == e for q in s["per_question"]},
         key=lambda q: int(q[2:]))]
@@ -261,10 +273,10 @@ def per_question(S, out):
             if v is None:
                 continue
             gap = 0.6 if q[0] == "H" else 0
-            ax.add_patch(plt.Rectangle((j + 0.04, -i - gap - 0.46), 0.92, 0.92,
+            ax.add_patch(plt.Rectangle((x[j] + 0.04, -i - gap - 0.46), 0.92, 0.92,
                                        color=cmap(v), zorder=2))
             n = s["per_question_n"][q]
-            ax.text(j + 0.5, -i - gap, f"{round(v * n)}" if same_n else f"{round(v * n)}/{n}",
+            ax.text(x[j] + 0.5, -i - gap, f"{round(v * n)}" if same_n else f"{round(v * n)}/{n}",
                     ha="center", va="center",
                     fontsize=PT["small"], color="white" if v > 0.55 else INK, zorder=3)
     left_edge = matplotlib.transforms.blended_transform_factory(fig.transFigure, ax.transData)
@@ -276,13 +288,13 @@ def per_question(S, out):
                 fontweight="bold")
     for j, (m, c) in enumerate(cols):      # the dumbbell's legend marks: hollow without, filled with
         if c == "with-mcp":
-            ax.scatter([j + 0.5], [0.95], s=DOT, color=GREEN, edgecolor="white", lw=3, zorder=3)
+            ax.scatter([x[j] + 0.5], [0.95], s=DOT, color=GREEN, edgecolor="white", lw=3, zorder=3)
         else:
-            ax.scatter([j + 0.5], [0.95], s=DOT, color="white", edgecolor=MUTED, lw=4, zorder=3)
+            ax.scatter([x[j] + 0.5], [0.95], s=DOT, color="white", edgecolor=MUTED, lw=4, zorder=3)
     for k, m in enumerate(ORDER):
-        ax.text(2 * k + 1, 1.75, MODELS[m][1], ha="center", va="bottom",
+        ax.text(x[2 * k] + 1, 1.75, MODELS[m][1], ha="center", va="bottom",
                 fontsize=PT["small"], fontweight="bold", linespacing=1.0)
-    ax.set_xlim(-0.05, len(cols))
+    ax.set_xlim(-0.05, x[-1] + 1)
     ax.set_ylim(-len(qs) - 0.6 - 0.1, 3.9)
     ax.axis("off")
     ax.text(-0.15, 0.95, f"correct of {same_n} replicates" if same_n else "correct of n replicates",

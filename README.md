@@ -15,6 +15,14 @@ every question and its answer; `docs/question-design.md` records how each was bu
 checked. The prompts are in `prompts/`, the keys in `analysis/*-keys.json`. Keys never
 enter the VM.
 
+## Results (v1)
+
+![Accuracy without and with Legumista, per model, for the easy and hard questions](docs/figures/A-dumbbell.png)
+
+![Correct, declined and wrong answers per model and condition](docs/figures/B-outcomes.png)
+
+![Correct replicates out of 10 for every question, model and condition](docs/figures/C-per-question.png)
+
 ## How a run works
 
 The same questions are asked many times, with and without tool access to the

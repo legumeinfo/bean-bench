@@ -1,0 +1,54 @@
+# Easy bean-bench questions: well-known cloned legume genes, answerable from the literature
+# and confirmed by one lookup (see docs/question-design.md, "easy-v1"). Same limits, tools and
+# replicates as hard-v1, so the two sets differ only in their questions.
+# Keys live in analysis/easy-v1-keys.json and never enter the VM.
+
+name = "easy-v1"
+system_prompt = "../prompts/system.md"
+questions = "../prompts/easy-v1.jsonl"
+replicates = 10
+order = "interleaved"
+seed = 1
+
+[conditions.no-mcp]
+mcp = false
+
+[conditions.with-mcp]
+mcp = true
+
+[mcp]
+allow_tools = [
+    "mcp__legumista__lis_*",
+    "mcp__legumista__mine_*",
+    "mcp__legumista__extract_features",
+    "mcp__legumista__fasta_fetch",
+    "mcp__legumista__tabix_query",
+    # Literature: lets a model look up what it doesn't know (a locus's gene, a linkage
+    # group's chromosome) before going back to LIS.
+    "mcp__legumista__paper_search",
+    "mcp__legumista__openalex_by_doi",
+    "mcp__legumista__read_paper",
+    "mcp__legumista__europepmc_search",
+]
+
+[mcp.servers.legumista]
+type = "http"
+url = "https://mcp.legumeinfo.org"
+exposure = "direct"
+description = "Legume Information System: genes, QTLs, and traits for legume species"
+
+[limits]
+# 60 tool calls: smoke runs used up to 40 on H-4 and 38 on H-1. timeout_s allows 22.5 s
+# per call (calls took up to 28 s each).
+tool_budget = 60
+markup_bounce_max = 2
+timeout_s = 1350
+stall_timeout_s = 240
+retries = 3
+pause_s = 2
+
+[sandbox]
+image = "node:24-alpine"
+memory = "1G"
+cpus = 1
+pi_volume = "pi-payload"
